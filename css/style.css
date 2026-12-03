@@ -1,0 +1,240 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #faf8ef;
+  color: #776e65;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* ===== Центрирование контейнера с учётом любых размеров экрана ===== */
+#game-container {
+  width: min(460px, 92vw);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(8px, 2.5vmin, 20px);
+}
+
+@media (min-aspect-ratio: 1/1) {
+  body { overflow: auto; }
+  #game-container { margin: auto; }
+}
+
+/* ===== Шапка ===== */
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(8px, 2vmin, 14px);
+}
+
+.title {
+  flex: 1;
+  font-size: clamp(30px, 8vmin, 44px);
+  font-weight: 800;
+  color: #776e65;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.score-box {
+  background: #bbada0;
+  border-radius: 6px;
+  padding: clamp(3px, 1vmin, 6px) clamp(8px, 2vmin, 14px);
+  text-align: center;
+  min-width: clamp(52px, 15vmin, 78px);
+}
+
+.score-label {
+  font-size: clamp(9px, 2.4vmin, 12px);
+  font-weight: 700;
+  color: #eee4da;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.score-value {
+  font-size: clamp(16px, 5vmin, 24px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+}
+
+/* ===== Кнопки ===== */
+.controls {
+  display: flex;
+  gap: clamp(6px, 1.6vmin, 10px);
+  margin-bottom: clamp(8px, 2vmin, 12px);
+}
+
+.btn {
+  flex: 1;
+  padding: clamp(10px, 2.6vmin, 14px);
+  border: none;
+  border-radius: 6px;
+  background: #8f7a66;
+  color: #f9f6f2;
+  font-size: clamp(13px, 3.4vmin, 17px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn:active { background: #7a6652; }
+.btn.big { flex: none; padding: clamp(12px, 3vmin, 16px) 36px; font-size: clamp(16px, 4vmin, 19px); box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+.btn.big:active { transform: translateY(1px); }
+
+/* ===== Доска: простая однослойная ===== */
+.board {
+  background: #bbada0;
+  border-radius: clamp(6px, 1.5vmin, 10px);
+  padding: clamp(6px, 1.6vmin, 10px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: clamp(6px, 1.6vmin, 10px);
+  touch-action: none;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  container: board / inline-size;
+}
+
+.tile {
+  aspect-ratio: 1 / 1;
+  background: #cdc1b4;
+  border-radius: clamp(4px, 1vmin, 6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(22px, 15cqw, 38px);
+  font-weight: 800;
+  color: #776e65;
+  line-height: 1;
+}
+
+/* Цвета плиток */
+.tile[data-v="2"]  { background: #eee4da; }
+.tile[data-v="4"]  { background: #ede0c8; }
+.tile[data-v="8"]  { background: #f2b179; color: #f9f6f2; }
+.tile[data-v="16"] { background: #f59563; color: #f9f6f2; }
+.tile[data-v="32"] { background: #f67c5f; color: #f9f6f2; }
+.tile[data-v="64"] { background: #f65e3b; color: #f9f6f2; }
+.tile[data-v="128"]{ background: #edcf72; color: #f9f6f2; }
+.tile[data-v="256"]{ background: #edcc61; color: #f9f6f2; }
+.tile[data-v="512"]{ background: #edc850; color: #f9f6f2; }
+.tile[data-v="1024"]{background: #edc53f; color: #f9f6f2; }
+.tile[data-v="2048"]{background: #edc22e; color: #f9f6f2; }
+
+.tile[data-v="128"], .tile[data-v="256"] { font-size: clamp(18px, 12cqw, 30px); }
+.tile[data-v="512"] { font-size: clamp(16px, 10cqw, 26px); }
+.tile[data-v="1024"], .tile[data-v="2048"] { font-size: clamp(14px, 9cqw, 22px); }
+
+/* ===== Оверлеи ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(238, 228, 218, 0.73);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay.hidden { display: none; }
+
+.overlay-card {
+  background: #faf8ef;
+  border-radius: 10px;
+  padding: clamp(24px, 6vmin, 40px);
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  max-width: 90vw;
+  min-width: min(320px, 90vw);
+}
+
+.overlay-card h2 {
+  margin-bottom: 10px;
+  color: #776e65;
+  font-size: clamp(24px, 7vmin, 36px);
+}
+
+.overlay-card p {
+  margin-bottom: 14px;
+  font-size: clamp(15px, 3.6vmin, 19px);
+}
+
+.overlay-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.bonus-area {
+  margin-bottom: 8px;
+}
+
+.bonus-btn {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background: #4a90d9;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.bonus-btn:active { background: #3a7cc0; }
+
+.bonus-area .hint-block {
+  font-size: 12px;
+  color: #bbada0;
+  margin-bottom: 8px;
+}
+
+/* ===== Помощь/подсказка ===== */
+.hint {
+  text-align: center;
+  margin-top: clamp(8px, 2vmin, 12px);
+  font-size: clamp(12px, 3vmin, 14px);
+  color: #bbada0;
+}
+
+/* ===== Ландшафт телефона ===== */
+@media (orientation: landscape) and (max-height: 480px) {
+  #game-container {
+    width: min(320px, 50vh);
+    padding: 6px;
+  }
+  .title { font-size: 26px; }
+  .controls { margin-bottom: 6px; }
+  .hint { display: none; }
+  #game-container .btn { padding: 8px; font-size: 14px; }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 340px) {
+  .game-header { gap: 4px; }
+  .score-label { font-size: 8px; }
+  .btn { font-size: 12px; }
+  .controls { gap: 5px; }
+}

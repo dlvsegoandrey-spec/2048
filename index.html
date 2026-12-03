@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="2048">
+  <title>2048</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header class="game-header">
+      <div class="title">2048</div>
+      <div class="score-box">
+        <div class="score-label" data-i18n="score">СЧЁТ</div>
+        <div id="score" class="score-value">0</div>
+      </div>
+      <div class="score-box best">
+        <div class="score-label" data-i18n="best">РЕКОРД</div>
+        <div id="best" class="score-value">0</div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button id="btn-new" class="btn" data-i18n="newGame">Новая игра</button>
+      <button id="btn-music" class="btn" data-i18n="soundOn">🔇 Звук</button>
+    </div>
+
+    <div id="board" class="board"></div>
+
+    <div class="hint" data-i18n="hint">Управление: стрелки / мышь / свайпы</div>
+
+    <!-- Оверлей победы/поражения -->
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h2 id="overlay-title">Игра окончена</h2>
+        <p id="overlay-text">Счёт: <span id="overlay-score">0</span></p>
+        <div id="bonus-area"></div>
+        <div class="overlay-btns">
+          <button id="btn-again" class="btn big" data-i18n="newGame">Новая игра</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SDK Яндекс Игр (нужен только на платформе Яндекса) -->
+  <script src="https://yandex.ru/games/sdk/v2"></script>
+  <!-- VK Bridge НЕ подключаем внешне: на платформе VK он встроен в среду (глобально vkBridge). -->
+  <script src="js/i18n.js"></script>
+  <script src="js/game-engine.js"></script>
+  <script src="js/yandex-sdk.js"></script>
+  <script src="js/vk-bridge-sdk.js"></script>
+  <script src="js/gamesdk.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
