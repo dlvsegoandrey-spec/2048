@@ -45,8 +45,8 @@
 
   <!-- SDK Яндекс Игр (нужен только на платформе Яндекса) -->
   <script src="https://yandex.ru/games/sdk/v2"></script>
-  <!-- VK Bridge — подключаем официальный SDK (раздаётся VK), не полагаемся на "встроенный" -->
-  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <!-- VK Bridge НЕ подключаем внешне: на платформе VK он доступен как глобальный vkBridge.
+       Внешний unpkg-источник нестабилен и блокируется, вызывая таймаут iframe. -->
   <script src="js/i18n.js"></script>
   <script src="js/game-engine.js"></script>
   <script src="js/yandex-sdk.js"></script>
