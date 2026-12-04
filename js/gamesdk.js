@@ -12,10 +12,11 @@
  * и на Яндекс Игры, и на VK Игры без изменения игрового кода.
  */
 const GameSDK = (function () {
-  // Приоритет определения: какой SDK реально доступен
+  // Приоритет определения: сначала VK (vkBridge уникален для VK и точно есть на площадке),
+  // затем Яндекс. Это важно: на площадке VK не должен выбираться yandex-бэкенд.
   function which() {
-    if (YandexSDK && YandexSDK.isAvailable()) return 'yandex';
     if (VKSDK && VKSDK.isAvailable()) return 'vk';
+    if (YandexSDK && YandexSDK.isAvailable()) return 'yandex';
     return 'local';
   }
 
